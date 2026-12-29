@@ -48,7 +48,7 @@ python app.py                 # http://localhost:5000
 2. Либо вручную **New → Web Service**: root directory `server`,
    build `pip install -r requirements.txt`,
    start `gunicorn app:app --bind 0.0.0.0:$PORT`.
-3. После деплоя скопируйте URL вида `https://<имя>.onrender.com` в `docs/config.js`
+3. URL сервиса прописан в `docs/config.js` (`https://site-storage-server.onrender.com`). При смене имени сервиса обновите `docs/config.js`
    (`window.SERVER_URL = "https://..."`) и закоммитьте — сайт начнёт обращаться к серверу.
 
 ## Важно про бесплатный тариф Render

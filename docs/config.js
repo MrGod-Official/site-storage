@@ -1,1 +1,1 @@
-window.SERVER_URL = "https://your-service.onrender.com";
+window.SERVER_URL = "https://site-storage-server.onrender.com";
