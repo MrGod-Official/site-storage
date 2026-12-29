@@ -11,7 +11,7 @@
 │   ├── app.py             # Flask API: /api/health, GET/POST /api/messages
 │   ├── requirements.txt
 │   └── data.db            # создаётся при запуске, в git не попадает
-└── site/
+└── docs/
     ├── index.html
     ├── style.css
     ├── app.js
@@ -32,13 +32,13 @@ python app.py                 # http://localhost:5000
 - `GET /api/messages?limit=20` → `{"messages": [...]}`
 - `POST /api/messages` с JSON `{"name": "...", "text": "..."}` → `201`
 
-Сайт можно открыть файлом `site/index.html`, но для отправки нужно указать в
-`site/config.js` реальный адрес сервера (локально — `http://localhost:5000`).
+Сайт можно открыть файлом `docs/index.html`, но для отправки нужно указать в
+`docs/config.js` реальный адрес сервера (локально — `http://localhost:5000`).
 
 ## 1. Сайт на GitHub Pages
 
 1. Создайте публичный репозиторий и загрузите проект (ветка `main`).
-2. Settings → Pages → Source: **Deploy from a branch** → `main`, папка **`/site`** → Save.
+2. Settings → Pages → Source: **Deploy from a branch** → `main`, папка **`/docs`** → Save.
 3. Через минуту сайт будет доступен: `https://<логин>.github.io/<репозиторий>/`.
 
 ## 2. Сервер на Render
@@ -48,7 +48,7 @@ python app.py                 # http://localhost:5000
 2. Либо вручную **New → Web Service**: root directory `server`,
    build `pip install -r requirements.txt`,
    start `gunicorn app:app --bind 0.0.0.0:$PORT`.
-3. После деплоя скопируйте URL вида `https://<имя>.onrender.com` в `site/config.js`
+3. После деплоя скопируйте URL вида `https://<имя>.onrender.com` в `docs/config.js`
    (`window.SERVER_URL = "https://..."`) и закоммитьте — сайт начнёт обращаться к серверу.
 
 ## Важно про бесплатный тариф Render
