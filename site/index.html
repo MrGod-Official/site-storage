@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Хранилище данных</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <span class="badge">GitHub Pages + Render</span>
+      <h1>Хранилище данных</h1>
+      <p class="lead">Статический лендинг хранит сообщения на сервере в облаке Render.
+        Все записи доступны в списке ниже.</p>
+    </header>
+
+    <section class="card" aria-label="Форма">
+      <form id="message-form" novalidate>
+        <label class="field">
+          <span>Имя</span>
+          <input id="name" name="name" type="text" maxlength="100" required autocomplete="name" placeholder="Ваше имя">
+        </label>
+        <label class="field">
+          <span>Сообщение</span>
+          <textarea id="text" name="text" rows="4" maxlength="2000" required placeholder="Текст сообщения"></textarea>
+        </label>
+        <button type="submit" id="submit">Отправить на сервер</button>
+        <p id="form-status" class="status" role="status"></p>
+      </form>
+    </section>
+
+    <section class="card" aria-label="Записи">
+      <h2>Последние записи</h2>
+      <ul id="messages" class="messages">
+        <li class="empty" id="empty">Загрузка…</li>
+      </ul>
+      <p id="api-note" class="note"></p>
+    </section>
+
+    <footer class="footer">
+      <span>Сайт: GitHub Pages</span>
+      <span id="health-link">Сервер: …</span>
+    </footer>
+  </main>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
