@@ -1,3 +1,4 @@
+import html
 import os
 import sqlite3
 from datetime import datetime, timezone
@@ -8,6 +9,91 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.environ.get("DATABASE_PATH", os.path.join(BASE_DIR, "data.db"))
 
 app = Flask(__name__)
+
+PASSES = {
+    "UMB-DIR-0001": {
+        "id": "UMB-DIR-0001",
+        "name": "MrGod",
+        "role": "Director",
+        "department": "Администрация",
+        "access_level": "A-1",
+        "status": "Действующий",
+        "organization": "Umbrella Corporation",
+    }
+}
+
+
+def page_shell(title, body, status=200):
+    doc = f"""<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)}</title>
+<style>
+  * {{ box-sizing: border-box; }}
+  body {{ margin: 0; background: #eceef1; color: #121417; font: 16px/1.55 "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }}
+  main {{ max-width: 560px; margin: 0 auto; padding: 28px 16px 40px; }}
+  header {{ background: #121417; color: #fff; border-bottom: 4px solid #c3151b; padding: 14px 18px; margin-bottom: 18px; }}
+  header strong {{ display: block; font-size: 20px; letter-spacing: .04em; }}
+  header span {{ display: block; font: 11px/1.2 Consolas, monospace; letter-spacing: .16em; color: #a6adb6; text-transform: uppercase; margin-top: 4px; }}
+  .card {{ background: #fff; border: 1px solid #d3d8de; border-top: 4px solid #c3151b; padding: 18px; }}
+  h1 {{ margin: 0 0 4px; font-size: 26px; }}
+  .tag {{ display: inline-block; padding: 3px 8px; border: 1px solid #d3d8de; font: 11px/1.2 Consolas, monospace; text-transform: uppercase; color: #68717c; margin-bottom: 12px; }}
+  dl {{ margin: 0; }}
+  dt {{ font: 11px/1.2 Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; color: #68717c; margin-top: 12px; }}
+  dd {{ margin: 3px 0 0; font-size: 18px; font-weight: 700; }}
+  .ok {{ color: #1c6b35; }}
+  .err {{ color: #8f0f14; }}
+  footer {{ margin-top: 16px; font: 12px/1.5 Consolas, monospace; color: #68717c; }}
+  a {{ color: #8f0f14; }}
+</style>
+</head>
+<body>
+<main>
+  <header><strong>UMBRELLA CORPORATION</strong><span>Research Division · Access Control</span></header>
+  {body}
+  <footer>Данные выданы сервером site-storage · <a href="/api/health">/api/health</a></footer>
+</main>
+</body>
+</html>"""
+    return doc, status
+
+
+@app.get("/pass/<pass_id>")
+def pass_page(pass_id):
+    person = PASSES.get(pass_id)
+    if not person:
+        body = '<div class="card"><h1>Пропуск не найден</h1><p class="err">Запись с таким ID отсутствует в базе.</p></div>'
+        return page_shell("Пропуск не найден", body, 404)
+    rows = "".join(
+        f"<dt>{html.escape(label)}</dt><dd>{html.escape(value)}</dd>"
+        for label, value in [
+            ("Имя", person["name"]),
+            ("Должность", person["role"]),
+            ("Подразделение", person["department"]),
+            ("Уровень доступа", person["access_level"]),
+            ("Статус", person["status"]),
+        ]
+    )
+    body = (
+        '<div class="card">'
+        '<span class="tag">Досье сотрудника</span>'
+        f'<h1>{html.escape(person["name"])}</h1>'
+        f'<dl>{rows}</dl>'
+        f'<p class="ok">✓ Пропуск действителен</p>'
+        f'<p style="font:12px/1.4 Consolas,monospace;color:#68717c">ID: {html.escape(person["id"])}</p>'
+        '</div>'
+    )
+    return page_shell(f"{person['name']} — {person['organization']}", body)
+
+
+@app.get("/api/pass/<pass_id>")
+def pass_api(pass_id):
+    person = PASSES.get(pass_id)
+    if not person:
+        return jsonify({"error": "pass not found"}), 404
+    return jsonify(person)
 
 
 def init_db():
